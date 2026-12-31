@@ -27,6 +27,16 @@ const themes = [
           <li>{theme}</li>
         ))}
       </ul>
+
+      <div class="current-work">
+        <p class="eyebrow">Current work</p>
+        <p>
+          Our first paper, a compliance-by-design data-governance framework for cosmetic
+          skin-image AI across ten jurisdictions, is being prepared for preprint and journal
+          submission in early 2027. It applies the framework to Rupam™ and reports what the
+          exercise found.
+        </p>
+      </div>
     </div>
 
     <div class="card callout">
@@ -79,6 +89,18 @@ const themes = [
     height: 8px;
     border-radius: 2px;
     background: var(--teal-400);
+  }
+
+  .current-work {
+    margin-top: 36px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--teal-400);
+    background: #ffffff;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .current-work p:last-child {
+    font-size: 15px;
   }
 
   .callout {

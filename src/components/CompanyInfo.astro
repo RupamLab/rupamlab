@@ -1,5 +1,5 @@
 ---
-import { COMPANY_INFO, PRODUCT, SITE } from '../config/site';
+import { COMPANY_INFO, RUPAM, FEBYN } from '../config/site';
 
 const rows = [
   { label: 'Legal Name', value: COMPANY_INFO.legalName },
@@ -7,6 +7,15 @@ const rows = [
   { label: 'Company Type', value: COMPANY_INFO.companyType },
   { label: 'Incorporation Date', value: COMPANY_INFO.incorporationDate },
   { label: 'Country', value: COMPANY_INFO.country },
+  { label: 'D-U-N-S Number', value: COMPANY_INFO.duns },
+  {
+    label: 'Startup Recognition',
+    value: `${COMPANY_INFO.dpiit.label} (Startup India), certificate ${COMPANY_INFO.dpiit.certificate}, ${COMPANY_INFO.dpiit.date}`,
+  },
+  {
+    label: 'Trademark',
+    value: `${COMPANY_INFO.trademark.mark} — ${COMPANY_INFO.trademark.office}, ${COMPANY_INFO.trademark.class}, application no. ${COMPANY_INFO.trademark.applicationNo}, filed ${COMPANY_INFO.trademark.filed} (pending)`,
+  },
 ];
 ---
 
@@ -38,13 +47,25 @@ const rows = [
           <dd>{COMPANY_INFO.website}</dd>
         </div>
         <div class="info-row">
-          <dt>Flagship Product</dt>
+          <dt>Products</dt>
           <dd>
-            {PRODUCT.name} — <a href={PRODUCT.url} target="_blank" rel="noopener">{PRODUCT.url}</a>
+            <span class="address-line">
+              {RUPAM.name} — <a href={RUPAM.url} target="_blank" rel="noopener">{RUPAM.url}</a>
+            </span>
+            <span class="address-line">
+              {FEBYN.name} — <a href={FEBYN.url} target="_blank" rel="noopener">{FEBYN.url}</a>
+            </span>
           </dd>
         </div>
       </dl>
     </div>
+
+    <p class="legal-note">
+      Rupam™ and the Rupam logo are trademarks of RupamLab Private Limited. The RUPAM word
+      mark is the subject of a pending Indian trademark application; the ™ symbol indicates
+      a claimed mark and not a registration. Febyn is a product name of RupamLab Private
+      Limited.
+    </p>
   </div>
 </section>
 
@@ -97,6 +118,13 @@ const rows = [
 
   dd a:hover {
     text-decoration: underline;
+  }
+
+  .legal-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-soft);
+    max-width: 820px;
   }
 
   @media (max-width: 640px) {

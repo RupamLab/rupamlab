@@ -3,3 +3,12 @@ dist/
 .astro/
 .DS_Store
 .claude/scheduled_tasks.lock
+
+# Internal working documents: never publish to the public website repo
+docs/
+RupamLab_IP_Execution_Pack/
+
+# Internal material: never publish
+pitch-deck/
+reports/
+research_notes/

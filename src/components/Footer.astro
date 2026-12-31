@@ -1,5 +1,5 @@
 ---
-import { PRODUCT, COMPANY_INFO, CONTACT } from '../config/site';
+import { RUPAM, FEBYN, COMPANY_INFO, CONTACT } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
@@ -7,9 +7,10 @@ const year = new Date().getFullYear();
   <div class="container footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="/brand/rupam-logo-white.png" alt="" width="104" height="37" class="brand-logo" />
+        <img src={RUPAM.logoWhite} alt="Rupam™" width="104" height="37" class="brand-logo" />
         <p class="brand-tagline">AI • Machine Learning • Computer Vision</p>
         <p class="brand-location">Ahmedabad, Gujarat, India</p>
+        <p class="brand-badge">{COMPANY_INFO.dpiit.label} · {COMPANY_INFO.dpiit.certificate}</p>
       </div>
 
       <div class="footer-col">
@@ -17,11 +18,13 @@ const year = new Date().getFullYear();
         <a href="/#company">Company</a>
         <a href="/#technology">Technology</a>
         <a href="/#research">Research</a>
+        <a href="/#progress">Progress</a>
       </div>
 
       <div class="footer-col">
-        <h4>Product</h4>
-        <a href={PRODUCT.url} target="_blank" rel="noopener">Rupam AI</a>
+        <h4>Products</h4>
+        <a href={RUPAM.url} target="_blank" rel="noopener">{RUPAM.name} — {RUPAM.host}</a>
+        <a href={FEBYN.url} target="_blank" rel="noopener">{FEBYN.name} — {FEBYN.host}</a>
         <a href="/privacy">Privacy</a>
       </div>
 
@@ -35,7 +38,7 @@ const year = new Date().getFullYear();
     <div class="footer-bottom">
       <p>© {year} RupamLab Private Limited. All rights reserved.</p>
       <p>CIN: {COMPANY_INFO.cin}</p>
-      <p>Rupam AI is a product of RupamLab Private Limited.</p>
+      <p>Rupam™ and Febyn are products of RupamLab Private Limited.</p>
     </div>
   </div>
 </footer>
@@ -61,10 +64,16 @@ const year = new Date().getFullYear();
   }
 
   .brand-tagline,
-  .brand-location {
+  .brand-location,
+  .brand-badge {
     font-size: 14px;
     color: var(--navy-text);
     margin-top: 6px;
+  }
+
+  .brand-badge {
+    color: var(--teal-400);
+    font-weight: 600;
   }
 
   .footer-col h4 {

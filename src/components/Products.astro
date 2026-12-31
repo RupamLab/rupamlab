@@ -1,0 +1,136 @@
+---
+import { PRODUCTS } from '../config/site';
+---
+
+<section id="products" class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Products</p>
+      <h2>Two products, one platform for beauty and skincare businesses.</h2>
+      <p>
+        RupamLab builds and operates Rupam™, an AI skin-analysis platform, and Febyn,
+        online consultation software. Brands can use either on its own or together:
+        the scan finds a shopper's concerns, and a consultation turns them into a plan.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      {PRODUCTS.map((product) => (
+        <article class="card product-card" id={product.host.replace('.', '-')}>
+          <div class="product-image">
+            <img src={product.image} alt={product.imageAlt} width="608" height="440" loading="lazy" />
+          </div>
+
+          <div class="product-body">
+            <img src={product.logo} alt={product.name} class="product-logo" height="28" />
+            <p class="product-subtitle">{product.tagline}</p>
+            <p class="product-summary">{product.summary}</p>
+
+            <ul class="tags">
+              {product.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+
+            <a class="btn btn-primary" href={product.url} target="_blank" rel="noopener">
+              Visit {product.host} →
+            </a>
+
+            <p class="product-note">{product.disclaimer}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .product-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-image {
+    width: 100%;
+    aspect-ratio: 608 / 400;
+    overflow: hidden;
+    background: var(--bg-muted);
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-body {
+    padding: 28px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .product-logo {
+    height: 28px;
+    width: auto;
+  }
+
+  .product-subtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: -6px;
+  }
+
+  .product-summary {
+    font-size: 15px;
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tags li {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal-700);
+    background: var(--teal-50);
+    border: 1px solid var(--teal-100);
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+
+  .product-body .btn {
+    margin-top: auto;
+  }
+
+  .product-note {
+    font-size: 13px;
+    color: var(--text-soft);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    width: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

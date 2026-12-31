@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, PRODUCT } from '../config/site';
+import { SITE, RUPAM, FEBYN, COMPANY_INFO } from '../config/site';
 import '../styles/global.css';
 
 interface Props {
@@ -32,7 +32,16 @@ const organizationJsonLd = {
     addressRegion: 'Gujarat',
     addressCountry: 'IN',
   },
-  sameAs: [PRODUCT.url],
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'CIN', value: COMPANY_INFO.cin },
+    { '@type': 'PropertyValue', propertyID: 'DUNS', value: COMPANY_INFO.duns },
+  ],
+  duns: COMPANY_INFO.duns,
+  brand: [
+    { '@type': 'Brand', name: 'Rupam', url: RUPAM.url },
+    { '@type': 'Brand', name: 'Febyn', url: FEBYN.url },
+  ],
+  sameAs: [RUPAM.url, FEBYN.url],
 };
 ---
 

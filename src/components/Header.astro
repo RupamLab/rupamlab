@@ -1,24 +1,31 @@
 ---
-import { PRODUCT } from '../config/site';
+import { RUPAM } from '../config/site';
+
+const links = [
+  { href: '/#company', label: 'Company' },
+  { href: '/#products', label: 'Products' },
+  { href: '/#technology', label: 'Technology' },
+  { href: '/#research', label: 'Research' },
+  { href: '/#progress', label: 'Progress' },
+  { href: '/#contact', label: 'Contact' },
+];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="RupamLab Private Limited — home">
-      <img src="/brand/rupam-logo.png" alt="" width="116" height="42" />
+      <img src={RUPAM.logo} alt="Rupam™" width="116" height="42" />
     </a>
 
     <nav class="nav-desktop" aria-label="Primary">
-      <a href="/#company">Company</a>
-      <a href="/#technology">Technology</a>
-      <a href="/#rupam-ai">Rupam AI</a>
-      <a href="/#research">Research</a>
-      <a href="/#contact">Contact</a>
+      {links.map((l) => (
+        <a href={l.href}>{l.label}</a>
+      ))}
     </nav>
 
     <div class="header-right">
-      <a class="btn btn-primary cta" href={PRODUCT.url} target="_blank" rel="noopener">
-        <span>Visit Rupam AI →</span>
+      <a class="btn btn-primary cta" href={RUPAM.url} target="_blank" rel="noopener">
+        <span>Visit Rupam™ →</span>
       </a>
 
       <details class="nav-mobile">
@@ -26,11 +33,9 @@ import { PRODUCT } from '../config/site';
           <span></span><span></span><span></span>
         </summary>
         <nav aria-label="Primary mobile">
-          <a href="/#company">Company</a>
-          <a href="/#technology">Technology</a>
-          <a href="/#rupam-ai">Rupam AI</a>
-          <a href="/#research">Research</a>
-          <a href="/#contact">Contact</a>
+          {links.map((l) => (
+            <a href={l.href}>{l.label}</a>
+          ))}
         </nav>
       </details>
     </div>
@@ -66,7 +71,7 @@ import { PRODUCT } from '../config/site';
 
   .nav-desktop {
     display: flex;
-    gap: 32px;
+    gap: 28px;
   }
 
   .nav-desktop a {
@@ -151,7 +156,7 @@ import { PRODUCT } from '../config/site';
     color: var(--ink);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     .nav-desktop {
       display: none;
     }

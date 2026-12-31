@@ -1,0 +1,106 @@
+---
+import { MILESTONES } from '../config/site';
+---
+
+<section id="progress">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Progress</p>
+      <h2>Where we are</h2>
+      <p>
+        RupamLab was incorporated in September 2026. This is what has happened since,
+        and what comes next.
+      </p>
+    </div>
+
+    <ol class="timeline">
+      {MILESTONES.map((m) => (
+        <li class:list={['milestone', { upcoming: m.upcoming }]}>
+          <span class="dot" aria-hidden="true"></span>
+          <time class="date">{m.date}</time>
+          <div class="milestone-body">
+            <h3>{m.title}</h3>
+            <p>{m.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .milestone {
+    position: relative;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 0 0 36px 40px;
+  }
+
+  .milestone:last-child {
+    padding-bottom: 0;
+  }
+
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--teal-400);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px var(--teal-100);
+  }
+
+  .upcoming .dot {
+    background: #ffffff;
+    border: 3px solid var(--teal-400);
+  }
+
+  .date {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal-600);
+    letter-spacing: 0.02em;
+    padding-top: 2px;
+  }
+
+  .upcoming .date {
+    color: var(--text-soft);
+  }
+
+  .milestone h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .milestone p {
+    font-size: 15px;
+    max-width: 640px;
+  }
+
+  @media (max-width: 700px) {
+    .milestone {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

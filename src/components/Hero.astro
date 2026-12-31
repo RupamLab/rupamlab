@@ -1,23 +1,27 @@
 ---
-import { PRODUCT } from '../config/site';
+import { RUPAM, FEBYN, COMPANY_INFO } from '../config/site';
 ---
 
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy fade-in">
-      <p class="eyebrow">RupamLab Private Limited</p>
+      <p class="eyebrow">RupamLab Private Limited · {COMPANY_INFO.dpiit.label}</p>
       <h1>AI research and technology for the future of beauty and skincare.</h1>
       <p class="lede">
         RupamLab develops artificial intelligence, machine learning and computer vision
         technologies for beauty, skincare and related digital applications.
       </p>
       <p class="lede">
-        Our work focuses on building reliable visual intelligence systems, data
-        infrastructure and AI models designed for real-world use.
+        We build and operate two products: <strong>Rupam™</strong>, AI skin analysis for
+        beauty brands, and <strong>Febyn</strong>, online consultation software for
+        experts, brands and doctors.
       </p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href={PRODUCT.url} target="_blank" rel="noopener">
-          Explore Rupam AI
+        <a class="btn btn-primary" href={RUPAM.url} target="_blank" rel="noopener">
+          Explore Rupam™
+        </a>
+        <a class="btn btn-secondary" href={FEBYN.url} target="_blank" rel="noopener">
+          Explore Febyn
         </a>
         <a class="link-arrow" href="#company">About RupamLab →</a>
       </div>
@@ -26,7 +30,7 @@ import { PRODUCT } from '../config/site';
     <div class="hero-visual fade-in">
       <img
         src="/brand/hero-banner.jpg"
-        alt="Rupam AI analysing a facial image with skin-texture and structured data overlays"
+        alt="Rupam™ analysing a facial image with skin-texture and structured data overlays"
         width="900"
         height="1124"
         class="visual-image"
@@ -59,10 +63,15 @@ import { PRODUCT } from '../config/site';
     max-width: 560px;
   }
 
+  .lede strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .hero-ctas {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 16px 24px;
     margin-top: 36px;
     flex-wrap: wrap;
   }
