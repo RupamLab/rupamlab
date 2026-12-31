@@ -10,7 +10,16 @@ const year = new Date().getFullYear();
         <img src={RUPAM.logoWhite} alt="Rupam™" width="104" height="37" class="brand-logo" />
         <p class="brand-tagline">AI • Machine Learning • Computer Vision</p>
         <p class="brand-location">Ahmedabad, Gujarat, India</p>
-        <p class="brand-badge">{COMPANY_INFO.dpiit.label} · {COMPANY_INFO.dpiit.certificate}</p>
+        <a class="brand-badge" href="/#company-information" aria-label="DPIIT-recognised startup, certificate DIPP299668">
+          <img
+            src="/brand/dpiit-startupindia.png"
+            alt="DPIIT #startupindia"
+            width="1212"
+            height="445"
+            loading="lazy"
+          />
+        </a>
+        <p class="brand-badge-text">{COMPANY_INFO.dpiit.label} · {COMPANY_INFO.dpiit.certificate}</p>
       </div>
 
       <div class="footer-col">
@@ -65,13 +74,26 @@ const year = new Date().getFullYear();
 
   .brand-tagline,
   .brand-location,
-  .brand-badge {
+  .brand-badge-text {
     font-size: 14px;
     color: var(--navy-text);
     margin-top: 6px;
   }
 
   .brand-badge {
+    display: inline-flex;
+    margin-top: 18px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-radius: 10px;
+  }
+
+  .brand-badge img {
+    height: 36px;
+    width: auto;
+  }
+
+  .brand-badge-text {
     color: var(--teal-400);
     font-weight: 600;
   }

@@ -5,7 +5,7 @@ import { RUPAM, FEBYN, COMPANY_INFO } from '../config/site';
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy fade-in">
-      <p class="eyebrow">RupamLab Private Limited · {COMPANY_INFO.dpiit.label}</p>
+      <p class="eyebrow">RupamLab Private Limited</p>
       <h1>AI research and technology for the future of beauty and skincare.</h1>
       <p class="lede">
         RupamLab develops artificial intelligence, machine learning and computer vision
@@ -24,6 +24,19 @@ import { RUPAM, FEBYN, COMPANY_INFO } from '../config/site';
           Explore Febyn
         </a>
         <a class="link-arrow" href="#company">About RupamLab →</a>
+      </div>
+
+      <div class="hero-badge">
+        <img
+          src="/brand/dpiit-startupindia.png"
+          alt="DPIIT, #startupindia: RupamLab Private Limited is a DPIIT-recognised startup"
+          width="1212"
+          height="445"
+          loading="lazy"
+        />
+        <p>
+          {COMPANY_INFO.dpiit.label} · Certificate {COMPANY_INFO.dpiit.certificate}
+        </p>
       </div>
     </div>
 
@@ -74,6 +87,27 @@ import { RUPAM, FEBYN, COMPANY_INFO } from '../config/site';
     gap: 16px 24px;
     margin-top: 36px;
     flex-wrap: wrap;
+  }
+
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    max-width: 560px;
+  }
+
+  .hero-badge img {
+    height: 52px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .hero-badge p {
+    font-size: 14px;
+    color: var(--text-soft);
   }
 
   .hero-visual {
