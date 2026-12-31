@@ -38,8 +38,8 @@ export const FEBYN = {
   summary:
     'Febyn lets brands, experts and doctors run photo, chat and video consultations from their own website, then send the client a clear plan, product links or a ready-to-buy cart.',
   tags: ['Photo Consultations', 'Video Consultations', 'Consult-to-Cart', 'Shopify Integration'],
-  logo: '/brand/febyn-logo.svg',
-  logoWhite: '/brand/febyn-logo-white.svg',
+  logo: '/brand/febyn-logo.png',
+  logoWhite: '/brand/febyn-logo-white.png',
   image: 'https://febyn.com/hero-consultation-1200.webp',
   imageAlt: 'An expert on a live video consultation with a client, and the routine the client receives afterwards',
   disclaimer:
